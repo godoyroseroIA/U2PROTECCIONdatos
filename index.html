@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiberEscudo: Protección de Datos y Cifrado</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-100 flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- HEADER SECTION -->
+  <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50 shadow-lg px-4 py-4 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      
+      <!-- Logo / Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-tr from-cyan-500 to-indigo-600 p-2.5 rounded-xl shadow-lg shadow-cyan-500/20">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-black bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 bg-clip-text text-transparent">
+            CIBER-ESCUDO
+          </h1>
+          <p class="text-xs text-slate-400 tracking-wider">PROTECCIÓN DE DATOS Y EXPERIENCIAS DIGITALES</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2 justify-center" id="nav-tabs">
+        <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Inicio
+        </button>
+        <button onclick="switchTab('compilado')" id="btn-compilado" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          Compilando
+        </button>
+        <button onclick="switchTab('simulador-excel')" id="btn-simulador-excel" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Simulador Excel
+        </button>
+        <button onclick="switchTab('simulador-riesgos')" id="btn-simulador-riesgos" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          Toma de Decisiones
+        </button>
+        <button onclick="switchTab('quiz')" id="btn-quiz" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          CiberTest 2.0
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+    
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-content space-y-8 animate-fadeIn">
+      <!-- HERO SEGMENT -->
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/40 p-6 md:p-12 border border-slate-800">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full filter blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/10 rounded-full filter blur-3xl -z-10"></div>
+        
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-6">
+            <span class="inline-block bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+              Ciudadanía Digital Segura
+            </span>
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              ¿Sabes cómo proteger tu <span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">tesoro digital</span>?
+            </h2>
+            <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+              Tu nombre, tus fotos, tu ubicación y tus finanzas forman parte de tu tesoro más valioso. En esta aplicación vas a aprender y simular herramientas profesionales como el <strong>cifrado de datos de Excel</strong> y el análisis de amenazas cotidianas para convertirte en un experto en ciberseguridad.
+            </p>
+            
+            <div class="flex flex-wrap gap-4 pt-2">
+              <button onclick="switchTab('simulador-excel')" class="px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white transition-all transform hover:-translate-y-0.5 shadow-lg shadow-cyan-500/25">
+                Probar Simulador Excel
+              </button>
+              <button onclick="switchTab('compilado')" class="px-6 py-3 rounded-xl font-bold bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 text-slate-200 transition-all">
+                Ver Tipos de Datos
+              </button>
+            </div>
+          </div>
+
+          <!-- Dashboard Tech Graphics -->
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md relative">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+              <div class="flex gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-xs text-slate-500 font-mono">shield_status.sh</span>
+            </div>
+            <div class="space-y-4 font-mono text-xs text-cyan-400">
+              <p class="text-slate-400"># Verificando estado de privacidad escolar...</p>
+              <div class="flex justify-between border-b border-slate-800/40 pb-2">
+                <span>Cifrado de Libros (Excel):</span>
+                <span class="text-emerald-400">Habilitado ✓</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/40 pb-2">
+                <span>Bloqueo de Hojas:</span>
+                <span class="text-emerald-400">Habilitado ✓</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/40 pb-2">
+                <span>Vulnerabilidad RFID:</span>
+                <span class="text-rose-400 font-semibold">ALTA (Sin Cifrado) ⚠</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/40 pb-2">
+                <span>Seguridad en Tránsito:</span>
+                <span class="text-amber-400">VPN Recomendado ⚠</span>
+              </div>
+              
+              <div class="pt-4 flex items-center justify-between">
+                <div class="bg-cyan-950 px-3 py-1.5 rounded text-cyan-400 border border-cyan-800/50">
+                  CiberScore: 100% Seguro
+                </div>
+                <span class="text-slate-500 text-[10px]">Actualizado: hace unos instantes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK HIGHLIGHTS FROM THE BOOK -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-950/40 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+          <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Protección Activa</h3>
+          <p class="text-sm text-slate-400">
+            Las empresas y aplicaciones que recopilan tus datos tienen la obligación legal de protegerlos y usarlos únicamente bajo tu autorización explícita.
+          </p>
+        </div>
+
+        <div class="bg-slate-950/40 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+          <div class="w-12 h-12 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Cifrado de Excel</h3>
+          <p class="text-sm text-slate-400">
+            Cifrar un libro con contraseña transforma su estructura binaria para que, si alguien lo roba, no pueda ver absolutamente nada del contenido.
+          </p>
+        </div>
+
+        <div class="bg-slate-950/40 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+          <div class="w-12 h-12 bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Contraseñas Fuertes</h3>
+          <p class="text-sm text-slate-400">
+            Las combinaciones de mayúsculas, minúsculas, números y caracteres especiales impiden los ataques por diccionario de piratas informáticos.
+          </p>
+        </div>
+      </div>
+
+      <!-- CALL TO ACTION GAME -->
+      <div class="bg-gradient-to-r from-cyan-600/20 to-indigo-600/20 rounded-2xl p-6 border border-cyan-500/20 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+          <h4 class="text-lg font-bold text-white">¿Quieres poner a prueba tu nivel de seguridad?</h4>
+          <p class="text-sm text-cyan-200">Completa el simulador de decisiones de la vida cotidiana y sube tu puntaje.</p>
+        </div>
+        <button onclick="switchTab('simulador-riesgos')" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-500/10">
+          Iniciar Desafío
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPILANDO - TIPOS DE DATOS -->
+    <section id="tab-compilado" class="tab-content hidden space-y-8 animate-fadeIn">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+          Compilando la Información
+        </span>
+        <h2 class="text-3xl font-bold text-white">La Rueda de la Protección de Datos</h2>
+        <p class="text-slate-400">
+          La protección de datos no es homogénea; se especializa dependiendo de la naturaleza de la información que salvaguarda. Haz clic en las áreas para aprender más de cada una.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="types-grid">
+        <!-- Will be filled by JS or kept hardcoded -->
+      </div>
+    </section>
+
+    <!-- TAB 3: SIMULADOR EXCEL -->
+    <section id="tab-simulador-excel" class="tab-content hidden space-y-8 animate-fadeIn">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-2xl font-bold text-white">Laboratorio Virtual de Cifrado en Excel</h2>
+        <p class="text-sm text-slate-400">Prueba los dos métodos principales de protección de Excel: Cifrar todo el archivo o Proteger una hoja de cálculo con celdas de solo lectura.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        
+        <!-- COMPONENT 1: FILE LEVEL ENCRYPTION -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 space-y-6">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              <h3 class="font-bold text-white">1. Cifrado General de Archivo (.xlsx)</h3>
+            </div>
+            <span class="text-xs font-mono bg-cyan-950 text-cyan-400 px-2 py-1 rounded">Método: Hash Simétrico</span>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs text-slate-300 font-bold block">Contenido del Libro Excel a proteger:</label>
+            <textarea id="excel-input-text" class="w-full h-24 bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs focus:ring-1 focus:ring-cyan-400 outline-none text-slate-300">Este es un reporte confidencial de calificaciones de 2do de Bachillerato.</textarea>
+          </div>
+
+          <div class="space-y-3">
+            <label class="text-xs text-slate-300 font-bold block">Configura tu Contraseña de Cifrado:</label>
+            <input type="text" id="excel-password" placeholder="Ej: Bachiller$2026!Seguro" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-cyan-400 outline-none">
+            
+            <!-- Password Strength Indicator -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-[10px]">
+                <span class="text-slate-400">Fortaleza de Clave:</span>
+                <span id="strength-text" class="font-bold text-slate-300">Sin Contraseña</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="strength-bar" class="h-full bg-gray-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-encrypt-file" onclick="toggleFileEncryption()" class="w-full py-3 rounded-xl font-bold text-xs transition-all bg-gradient-to-r from-cyan-500 to-indigo-600 text-white hover:from-cyan-400 hover:to-indigo-500">
+            🔒 Cifrar Libro Completo
+          </button>
+
+          <!-- Simulated Binary view -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 font-mono text-[11px] space-y-2">
+            <span class="text-slate-400 block border-b border-slate-800 pb-1.5">Estado Binario del Disco Duro:</span>
+            <div id="binary-view" class="text-slate-500">
+              <p class="text-[10px] text-slate-600">[DATOS EN TEXTO PLANO - VULNERABLES]:</p>
+              <p id="binary-content">Este es un reporte confidencial de calificaciones de 2do de Bachillerato.</p>
+            </div>
+          </div>
+
+          <!-- Console System Logger -->
+          <div id="console-logs" class="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-[10px] text-slate-400 h-24 overflow-y-auto space-y-1">
+            <div>[Sistema] Listo para cifrado de archivo.</div>
+          </div>
+        </div>
+
+        <!-- COMPONENT 2: SHEET LEVEL PROTECTION WITH LOCKED CELLS -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 space-y-6">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+              <h3 class="font-bold text-white">2. Simulador de Hoja y Celdas Protegidas</h3>
+            </div>
+            <span class="text-xs font-mono bg-indigo-950 text-indigo-400 px-2 py-1 rounded">Celdas Especializadas</span>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-inner">
+            <!-- Excel Sheet Header Sim -->
+            <div class="bg-slate-950/80 px-4 py-2 border-b border-slate-800 flex justify-between items-center text-xs">
+              <div class="flex items-center gap-1">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                <span class="font-bold text-slate-300 font-mono">Reporte_Calificaciones.xlsx</span>
+              </div>
+              <span id="sheet-lock-badge" class="text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-950 text-emerald-400 border border-emerald-800">
+                Hoja Libre 🔓
+              </span>
+            </div>
+
+            <!-- Mini-Grid Spreadsheet -->
+            <div class="grid grid-cols-4 gap-px bg-slate-800 text-xs text-slate-300 font-mono" id="excel-grid">
+              <!-- Header Row -->
+              <div class="bg-slate-950/50 p-2 text-center text-[10px] text-slate-500 font-bold border-b border-r border-slate-800">Celda</div>
+              <div class="bg-slate-950/50 p-2 text-center text-[10px] text-slate-500 font-bold border-b border-r border-slate-800 col-span-2">Contenido de la Celda</div>
+              <div class="bg-slate-950/50 p-2 text-center text-[10px] text-slate-500 font-bold border-b border-slate-800">Atributo</div>
+              
+              <!-- Dynamic Rows inserted via JS -->
+            </div>
+          </div>
+
+          <!-- Interactive Cell Configurator -->
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+              <span class="text-xs text-slate-400 font-bold font-mono">Panel de Control de Celda</span>
+              <span id="selected-cell-id" class="text-[10px] text-slate-500 font-mono">Seleccionado: Ninguna</span>
+            </div>
+
+            <div id="cell-controls-body" class="grid sm:grid-cols-3 gap-3 items-center hidden">
+              <div class="sm:col-span-2">
+                <input type="text" id="cell-temp-val" placeholder="Modifica el contenido..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-cyan-500 text-slate-200 outline-none">
+              </div>
+              <button onclick="saveSelectedCellValue()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs py-2 rounded-lg transition-all">
+                Guardar Cambio
+              </button>
+            </div>
+            <p id="cell-controls-placeholder" class="text-xs text-slate-500 text-center py-2">Haz clic sobre la coordenada de cualquier celda de arriba para modificarla o cambiar su estado.</p>
+          </div>
+
+          <!-- Lock Sheet Controls -->
+          <div class="space-y-3">
+            <div class="flex gap-2">
+              <input type="text" id="sheet-password-input" placeholder="Clave de Hoja (ej: Colegio123)" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-cyan-400 outline-none">
+              <button id="btn-toggle-sheet" onclick="toggleSheetProtection()" class="px-4 rounded-xl font-bold text-xs transition-all bg-cyan-500 text-slate-950 hover:bg-cyan-400">
+                Bloquear Hoja 🔒
+              </button>
+            </div>
+
+            <!-- Interactive Status Message Box -->
+            <div id="sheet-status-message" class="p-3 rounded-xl text-xs border bg-slate-900 text-slate-300 border-slate-800">
+              Selecciona una celda para editar o configurar su protección.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 4: SIMULADOR DE ESCENARIOS / RIESGOS -->
+    <section id="tab-simulador-riesgos" class="tab-content hidden space-y-8 animate-fadeIn max-w-4xl mx-auto">
+      <div class="border-b border-slate-800 pb-4 flex justify-between items-center flex-wrap gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Simulador de Decisiones: ¿Estás a salvo?</h2>
+          <p class="text-sm text-slate-400">Analiza cada caso de la vida real y elige la opción que mejor proteja tus datos personales.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-950 px-4 py-2 rounded-2xl border border-slate-800">
+          <span class="text-xs text-slate-400 font-bold">Nivel de Ciberseguridad:</span>
+          <span id="cyber-score-badge" class="text-sm font-extrabold font-mono text-emerald-400">100%</span>
+        </div>
+      </div>
+
+      <!-- Active Scenario Screen -->
+      <div id="scenario-active-container" class="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6">
+        <div class="flex justify-between items-center text-xs">
+          <span id="scenario-index-indicator" class="text-cyan-400 font-bold uppercase tracking-wider">Escenario 1 de 3</span>
+          <span class="text-slate-500 font-mono">Dificultad: Intermedia</span>
+        </div>
+
+        <div class="space-y-2">
+          <h3 id="scenario-title" class="text-xl font-bold text-white">Cargando...</h3>
+          <p id="scenario-desc" class="text-slate-300 text-sm leading-relaxed">Cargando escenario...</p>
+        </div>
+
+        <!-- Options Container -->
+        <div class="space-y-3" id="scenario-options-list"></div>
+
+        <!-- Feedback Container -->
+        <div id="scenario-feedback-box" class="p-5 rounded-2xl border space-y-3 hidden">
+          <div class="flex items-center gap-2">
+            <span id="scenario-feedback-status" class="font-extrabold text-sm">Estado</span>
+            <span id="scenario-feedback-points" class="text-xs font-mono font-bold bg-slate-950 px-2.5 py-0.5 rounded-full">0 Puntos</span>
+          </div>
+          <p id="scenario-feedback-text" class="text-xs leading-relaxed">Mensaje descriptivo</p>
+          
+          <button onclick="nextScenario()" class="w-full sm:w-auto px-6 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-850 border border-slate-700 hover:border-slate-600 text-slate-100 transition-all flex items-center justify-center gap-1.5">
+            Siguiente Caso
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Finished Scenarios Screen -->
+      <div id="scenario-finished-container" class="bg-slate-950 border border-slate-800 rounded-3xl p-8 space-y-6 text-center hidden">
+        <div class="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-2xl font-bold text-white">¡Diagnóstico de Ciberseguridad Completado!</h3>
+          <p class="text-slate-400 text-sm max-w-md mx-auto">
+            Has completado todos los escenarios de toma de decisiones cotidianas. Tu puntuación final de resiliencia digital es:
+          </p>
+        </div>
+
+        <div class="inline-block bg-slate-900 border border-slate-800 px-8 py-4 rounded-3xl">
+          <p id="scenario-final-score" class="text-4xl font-black font-mono text-cyan-400">100 / 100</p>
+          <p id="scenario-final-level" class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Nivel: Seguridad Alta</p>
+        </div>
+
+        <p id="scenario-final-recommendation" class="text-slate-400 text-xs max-w-lg mx-auto">Excelente...</p>
+
+        <div class="flex gap-4 justify-center pt-2">
+          <button onclick="resetScenarios()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-850 border border-slate-700 text-slate-200 transition-all">
+            Repetir Desafío
+          </button>
+          <button onclick="switchTab('quiz')" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white transition-all shadow-md shadow-cyan-500/20">
+            Tomar el CiberTest Oficial
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: INTERACTIVE QUIZ -->
+    <section id="tab-quiz" class="tab-content hidden space-y-8 animate-fadeIn max-w-3xl mx-auto">
+      
+      <!-- QUIZ STARTING SCREEN -->
+      <div id="quiz-start-screen" class="bg-slate-950/60 border border-slate-800 rounded-3xl p-8 text-center space-y-6">
+        <div class="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-2xl flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-2xl font-bold text-white">CiberTest 2.0: Evaluación de Privacidad</h2>
+          <p class="text-slate-400 text-sm max-w-md mx-auto">
+            Demuestra tu dominio sobre protección de datos personales, financieros, de salud y el cifrado de libros/celdas en Microsoft Excel.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 max-w-sm mx-auto font-mono text-[11px] text-slate-300">
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <p class="font-bold text-cyan-400">10</p>
+            <p class="text-[10px] text-slate-500">Preguntas</p>
+          </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <p class="font-bold text-cyan-400">4</p>
+            <p class="text-[10px] text-slate-500">Opciones c/u</p>
+          </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <p class="font-bold text-cyan-400">80%</p>
+            <p class="text-[10px] text-slate-500">Para Aprobar</p>
+          </div>
+        </div>
+
+        <button onclick="startQuiz()" class="px-8 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 text-white hover:from-cyan-400 hover:to-indigo-500 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-cyan-500/20">
+          Comenzar CiberTest
+        </button>
+      </div>
+
+      <!-- ACTIVE QUIZ INTERFACE -->
+      <div id="quiz-active-container" class="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 hidden">
+        
+        <!-- Header Indicators -->
+        <div class="flex justify-between items-center text-xs">
+          <span id="quiz-question-index" class="text-cyan-400 font-bold uppercase tracking-wider">PREGUNTA 1 DE 10</span>
+          <div class="flex items-center gap-1 bg-slate-900 px-3 py-1 rounded-full text-slate-400">
+            <span>Aciertos:</span>
+            <span id="quiz-current-score" class="font-bold text-emerald-400">0</span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all" style="width: 10%"></div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="space-y-2">
+          <h3 id="quiz-question-text" class="text-lg md:text-xl font-bold text-white leading-relaxed">Cargando pregunta...</h3>
+        </div>
+
+        <!-- Answer Options -->
+        <div class="space-y-3" id="quiz-options-list"></div>
+
+        <!-- Hint System -->
+        <div class="flex justify-end" id="quiz-hint-outer-box">
+          <button id="btn-request-hint" onclick="revealHint()" class="text-xs text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+            💡 Solicitar pista
+          </button>
+          <div id="quiz-hint-box" class="w-full text-left p-3.5 rounded-xl bg-slate-900/50 border border-slate-800 text-[11px] text-amber-300 hidden">
+            <strong>💡 Pista:</strong> <span id="quiz-hint-text">Cargando...</span>
+          </div>
+        </div>
+
+        <!-- Explanation & Rationale Box -->
+        <div id="quiz-explanation-box" class="p-5 rounded-2xl border space-y-3 hidden">
+          <p id="quiz-explanation-status" class="font-bold text-sm">Estado</p>
+          <p class="text-xs leading-relaxed">
+            <strong>¿Por qué?</strong> <span id="quiz-explanation-text">Explicación...</span>
+          </p>
+
+          <button onclick="nextQuizQuestion()" class="w-full sm:w-auto px-6 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-850 border border-slate-700 hover:border-slate-600 text-slate-100 transition-all flex items-center justify-center gap-1">
+            Siguiente Pregunta
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- QUIZ COMPLETED SUMMARY PAGE -->
+      <div id="quiz-finished-container" class="bg-slate-950 border border-slate-800 rounded-3xl p-8 text-center space-y-6 hidden">
+        <div class="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-2xl font-bold text-white">¡Has concluido el CiberTest!</h3>
+          <p class="text-slate-400 text-sm max-w-sm mx-auto">
+            Tu puntaje refleja tu nivel de competencia en protección y confidencialidad informática para tu vida cotidiana escolar.
+          </p>
+        </div>
+
+        <div class="inline-block bg-slate-900 border border-slate-800 px-8 py-4 rounded-3xl">
+          <p id="quiz-final-score-text" class="text-4xl font-black font-mono text-cyan-400">0 / 10</p>
+          <p id="quiz-final-grade" class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">
+            Calificación: 0 / 10.0
+          </p>
+        </div>
+
+        <p id="quiz-final-summary-desc" class="text-xs text-slate-400 max-w-md mx-auto">...</p>
+
+        <div class="flex gap-4 justify-center pt-2">
+          <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-850 border border-slate-700 text-slate-200 transition-all">
+            Volver a Intentar
+          </button>
+          <button onclick="switchTab('simulador-excel')" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white transition-all shadow-md shadow-cyan-500/20">
+            Volver al Simulador
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800/80 py-6 px-4 md:px-8 mt-12 text-center text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <p>Unidad 2 - Del Emprendimiento Digital a la Revolución de los Chatbots</p>
+      <p class="text-[11px] text-slate-600">Material de Apoyo Académico para Estudiantes de Bachillerato • Proteger tu información es cuidar tu futuro.</p>
+    </div>
+  </footer>
+
+  <!-- CORE JAVASCRIPT LOGIC -->
+  <script>
+    // ==========================================
+    // DATA DECLARATIONS
+    // ==========================================
+    const TYPES_OF_DATA = [
+      {
+        title: "Datos Personales",
+        desc: "Seguridad de la información de individuos como nombres, direcciones, números de identificación y datos biométricos.",
+        icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
+        color: "border-sky-500/30 bg-sky-950/20 text-sky-400",
+        badge: "Privacidad: Máxima"
+      },
+      {
+        title: "Datos Financieros",
+        desc: "Asegura transacciones bancarias, números de tarjeta y cuentas de ahorro para prevenir fraudes cibernéticos.",
+        icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z",
+        color: "border-emerald-500/30 bg-emerald-950/20 text-emerald-400",
+        badge: "Monitoreo: Proactivo"
+      },
+      {
+        title: "Datos de Salud",
+        desc: "Manejo confidencial de expedientes clínicos, enfermedades de pacientes y protocolos para transferencias internacionales seguras.",
+        icon: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z",
+        color: "border-rose-500/30 bg-rose-950/20 text-rose-400",
+        badge: "Consentimiento: Requerido"
+      },
+      {
+        title: "Datos Empresariales",
+        desc: "Salvaguarda secretos comerciales, propiedad intelectual e información estratégica competitiva de la organización.",
+        icon: "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+        color: "border-purple-500/30 bg-purple-950/20 text-purple-400",
+        badge: "Ámbito: Corporativo"
+      },
+      {
+        title: "Datos en la Nube",
+        desc: "Seguridad de la información que se almacena y procesa en servidores remotos, con accesos regulados.",
+        icon: "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z",
+        color: "border-indigo-500/30 bg-indigo-950/20 text-indigo-400",
+        badge: "Almacenamiento: Cifrado"
+      },
+      {
+        title: "Dispositivos Móviles",
+        desc: "Control del almacenamiento en teléfonos e iPads mediante el bloqueo de pantalla, el cifrado del disco y borrado remoto.",
+        icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z",
+        color: "border-amber-500/30 bg-amber-950/20 text-amber-400",
+        badge: "Vulnerabilidad: Muy Alta"
+      },
+      {
+        title: "Datos de Tránsito",
+        desc: "Aseguramiento de los paquetes de datos mientras viajan por internet utilizando protocolos de red seguros (HTTPS y VPN).",
+        icon: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4",
+        color: "border-cyan-500/30 bg-cyan-950/20 text-cyan-400",
+        badge: "Protocolos: SSL / TLS"
+      },
+      {
+        title: "Tarjetas de Identificación",
+        desc: "Defensa contra la clonación y robo de identidad de tarjetas de acceso físicas usando codificación y microchips RFID.",
+        icon: "M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3 3 0 00-3 3h6a3 3 0 00-3-3z",
+        color: "border-orange-500/30 bg-orange-950/20 text-orange-400",
+        badge: "Hardware: RFID"
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        id: 1,
+        title: "El correo sospechoso de tu banco",
+        description: "Recibes un correo electrónico urgente que dice: 'Su cuenta bancaria ha sido bloqueada temporalmente por actividad sospechosa. Haga clic aquí para validar sus datos de inmediato'. ¿Qué haces?",
+        options: [
+          {
+            text: "Hago clic en el enlace inmediatamente para evitar que bloqueen mi dinero y escribo mis claves.",
+            points: -30,
+            feedback: "¡Cuidado! Este es un clásico ataque de Phishing. Los bancos reales nunca solicitan claves ni datos personales por correo a través de enlaces directos."
+          },
+          {
+            text: "Ignoro el correo, no hago clic en nada, y llamo directamente a los números oficiales de mi banco para verificar.",
+            points: 30,
+            feedback: "¡Excelente decisión! La verificación por canales oficiales es el método más seguro ante sospechas de fraude."
+          },
+          {
+            text: "Le respondo el correo preguntando si de verdad son ellos los que escriben.",
+            points: -10,
+            feedback: "Responder confirma a los ciberdelincuentes que tu correo está activo, lo que aumentará el spam y los intentos de estafa."
+          },
+          {
+            text: "Reenvío el correo a todos mis amigos de WhatsApp para preguntarles qué opinan.",
+            points: -15,
+            feedback: "Compartir enlaces maliciosos sin verificar ayuda a propagar las estafas y pone en riesgo a tus contactos."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "La red Wi-Fi gratis del parque",
+        description: "Estás en un parque público, te quedaste sin datos y encuentras una red Wi-Fi abierta sin contraseña llamada 'WIFI_GRATIS_ALTA_VELOCIDAD'. Necesitas revisar tu cuenta de banco y tu correo de estudios. ¿Qué haces?",
+        options: [
+          {
+            text: "Me conecto y realizo todas mis transacciones bancarias y de estudio rápidamente.",
+            points: -25,
+            feedback: "¡Muy peligroso! Las redes públicas sin cifrado son perfectas para ataques de 'intermediario' (Man-in-the-Middle), donde un tercero puede capturar tus contraseñas en tránsito."
+          },
+          {
+            text: "No me conecto y espero a tener datos propios o llegar a una red Wi-Fi segura y cifrada (como la de mi hogar).",
+            points: 30,
+            feedback: "¡Brillante! Proteger tus datos financieros y personales evitando conexiones de riesgo es un gran hábito de ciudadanía digital."
+          },
+          {
+            text: "Me conecto, pero solo para revisar mis redes sociales y cuentas personales.",
+            points: -15,
+            feedback: "Incluso las redes sociales contienen contraseñas y datos personales valiosos que pueden ser interceptados fácilmente en estas redes."
+          },
+          {
+            text: "Me conecto usando una aplicación VPN segura y confiable instalada previamente.",
+            points: 25,
+            feedback: "¡Muy bien! Una VPN (Virtual Private Network) cifra todo el tráfico de datos móviles, protegiendo tu información de intrusos en redes públicas."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "La foto de tu nueva tarjeta de estudiante",
+        description: "Te acaban de entregar tu tarjeta de identificación estudiantil de bachillerato con chip RFID. Estás tan feliz que quieres compartirla en tus redes sociales. ¿Cómo la publicas?",
+        options: [
+          {
+            text: "Tomo una foto en alta definición por ambos lados y la subo a mis historias de Instagram.",
+            points: -30,
+            feedback: "¡Riesgo alto! Estás exponiendo datos personales críticos como tu código, nombre completo, colegio y potencialmente datos que pueden ser clonados."
+          },
+          {
+            text: "Publico la foto, pero cubriendo digitalmente los datos sensibles (nombre, código, códigos de barra y chip).",
+            points: 20,
+            feedback: "Bien, pero ten cuidado de que no se filtre ningún fondo identificativo. Ocultar información privada es fundamental en la web."
+          },
+          {
+            text: "Mejor no comparto fotos de mis documentos oficiales y prefiero subir una foto festejando con mis amigos.",
+            points: 30,
+            feedback: "¡La mejor opción! La prevención activa de sobreexposición de datos personales (oversharing) reduce tu huella digital de riesgo."
+          },
+          {
+            text: "Comparto la foto solo con mi grupo de 'mejores amigos' privados en la red social.",
+            points: 5,
+            feedback: "Aunque limita el público, recuerda que cualquier persona en el grupo puede tomar una captura de pantalla y difundir tu información sensible."
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: "¿Qué analogía utiliza el texto para describir tu información personal y la protección de datos?",
+        options: [
+          { text: "Un tesoro valioso y un escudo o cerradura protectora.", isCorrect: true, rationale: "El texto compara los datos personales con un tesoro valioso (nombre, fotos, dirección) y la protección de datos con un escudo o cerradura para mantenerlo a salvo." },
+          { text: "Un libro abierto en una biblioteca pública.", isCorrect: false, rationale: "Un libro abierto representa divulgación pública y libre acceso, lo contrario a la privacidad y protección de la información personal." },
+          { text: "Un barco navegando sin rumbo en el océano digital.", isCorrect: false, rationale: "Esta analogía denota descontrol y falta de protección, lo que se opone al concepto de resguardar los activos informativos." },
+          { text: "Un banco de arena que cambia constantemente con la marea.", isCorrect: false, rationale: "La mutabilidad de la arena no representa la integridad y custodia de datos estructurados e importantes de un individuo." }
+        ],
+        hint: "Piensa en algo muy valioso que debes guardar bajo llave para que nadie lo tome sin tu consentimiento."
+      },
+      {
+        question: "¿Cuál de las siguientes afirmaciones define mejor el Cifrado de Datos según el texto?",
+        options: [
+          { text: "Eliminar definitivamente todos los archivos sospechosos de un computador.", isCorrect: false, rationale: "La eliminación de archivos es depuración de datos, no tiene relación con cambiar el formato del texto para hacerlo ilegible." },
+          { text: "Transformar datos legibles en un formato ilegible mediante algoritmos y una clave secreta.", isCorrect: true, rationale: "El cifrado altera la legibilidad del contenido original usando fórmulas matemáticas y una contraseña, garantizando que solo autorizados lo lean." },
+          { text: "Compartir libremente contraseñas con miembros confiables de la familia.", isCorrect: false, rationale: "Compartir claves degrada la seguridad física y lógica de las cuentas, contradiciendo los principios básicos del cifrado." },
+          { text: "Duplicar la información en múltiples nubes públicas sin contraseña.", isCorrect: false, rationale: "Duplicar datos en la nube sin claves aumenta exponencialmente la exposición de datos sensibles a terceros." }
+        ],
+        hint: "Consiste en codificar el contenido para que solo el destinatario con la llave o contraseña correcta pueda entenderlo."
+      },
+      {
+        question: "Si deseas proteger un documento completo de Excel para que nadie pueda abrirlo sin tu autorización, ¿qué opción debes utilizar?",
+        options: [
+          { text: "Cifrado de hoja de trabajo.", isCorrect: false, rationale: "El cifrado de hoja de trabajo bloquea solo una pestaña en particular, permitiendo de todos modos abrir y ver el resto del archivo Excel." },
+          { text: "Cifrado de archivo (Cifrar con contraseña).", isCorrect: true, rationale: "Cifrar el archivo completo restringe el acceso total al libro de Excel; el sistema solicitará la clave inmediatamente al intentar abrir el archivo." },
+          { text: "Protección de celdas y rangos.", isCorrect: false, rationale: "Esta opción sirve para evitar la edición de ciertas celdas, pero permite abrir el archivo y visualizar su contenido completo." },
+          { text: "Firmas digitales.", isCorrect: false, rationale: "Las firmas digitales confirman la procedencia e integridad de un documento, pero no impiden que personas no autorizadas lo abran." }
+        ],
+        hint: "Esta opción se encuentra en el menú Archivo -> Información -> Proteger libro, y bloquea todo el documento desde su arranque."
+      },
+      {
+        question: "¿Para qué sirve la 'Protección de celdas y rangos' en Excel?",
+        options: [
+          { text: "Para evitar que el archivo sea enviado por correo electrónico.", isCorrect: false, rationale: "La protección de celdas no interfiere con las opciones de envío de archivos de los sistemas operativos o gestores de correo." },
+          { text: "Para permitir la edición solo en ciertas partes de la hoja mientras otras permanecen bloqueadas.", isCorrect: true, rationale: "Es útil en archivos compartidos donde quieres que los usuarios solo llenen ciertos campos (como formularios) sin alterar las fórmulas." },
+          { text: "Para cambiar automáticamente el color de las celdas según los valores ingresados.", isCorrect: false, rationale: "Cambiar colores basándose en valores es la función de 'Formato Condicional', no de seguridad o bloqueo." },
+          { text: "Para comprimir el tamaño del archivo de Excel y ahorrar espacio en disco.", isCorrect: false, rationale: "El bloqueo de celdas es una medida de integridad lógica y no tiene efectos de compresión en el tamaño del archivo XML de Excel." }
+        ],
+        hint: "Permite un control híbrido: dejas campos libres para que otros escriban, pero aseguras las fórmulas de tu hoja de cálculo."
+      },
+      {
+        question: "Antes de proteger una hoja de Excel, ¿cuál es el paso necesario para dejar un grupo de celdas editables para los usuarios?",
+        options: [
+          { text: "Ir a Formato de celdas, pestaña 'Proteger' y desmarcar la casilla 'Bloqueada'.", isCorrect: true, rationale: "Por defecto, todas las celdas de Excel están marcadas como bloqueadas. Al desmarcar esta casilla antes de activar la protección, quedan editables." },
+          { text: "Hacer doble clic rápido en cada celda mientras mantienes presionada la tecla Alt.", isCorrect: false, rationale: "Este comando no tiene relación con los atributos de seguridad de celdas en la suite Microsoft Office." },
+          { text: "Borrar todo el contenido y las fórmulas de esas celdas.", isCorrect: false, rationale: "Borrar el contenido quita los datos, pero no altera la propiedad de bloqueo o protección de la celda en el diseño de la hoja." },
+          { text: "Cambiar la fuente de texto a Arial Black en todas las celdas deseadas.", isCorrect: false, rationale: "Las fuentes de texto y formatos visuales son puramente estéticos y no modifican el comportamiento de seguridad de la celda." }
+        ],
+        hint: "Recuerda que todas las celdas vienen pre-bloqueadas de fábrica; debes desactivar explícitamente ese estado antes de activar la protección general."
+      },
+      {
+        question: "En relación con los datos de salud, ¿qué medida especial menciona el texto respecto a su transferencia internacional?",
+        options: [
+          { text: "Se prohíbe permanentemente almacenar expedientes médicos en computadores.", isCorrect: false, rationale: "La digitalización médica es legal y promovida; lo que se regula estrictamente es su canalización y uso sin consentimiento." },
+          { text: "Se pueden requerir medidas específicas, como acuerdos de transferencia de datos, antes de enviarlos a otros países.", isCorrect: true, rationale: "La información médica es altamente sensible. Las leyes internacionales exigen convenios robustos para resguardar la privacidad al cruzar fronteras." },
+          { text: "Deben ser publicados en foros en línea para que cualquier médico los consulte.", isCorrect: false, rationale: "La publicación abierta viola el secreto profesional, el consentimiento informado y las leyes de privacidad a nivel mundial." },
+          { text: "Se deben imprimir y enviar físicamente solo mediante barcos mercantes oficiales.", isCorrect: false, rationale: "El método de transporte físico no es una restricción legal, sino el marco normativo de confidencialidad e integridad de la información." }
+        ],
+        hint: "Dado su carácter confidencial, los países exigen convenios y protocolos que garanticen que el país receptor tratará los datos de salud con el mismo cuidado."
+      },
+      {
+        question: "¿Qué tecnología menciona el texto para proteger físicamente las tarjetas de identificación contra accesos no autorizados?",
+        options: [
+          { text: "Pantallas táctiles LCD de última generación.", isCorrect: false, rationale: "Las pantallas táctiles son interfaces de entrada/salida y no un mecanismo de cifrado o seguridad inalámbrica para tarjetas de identificación." },
+          { text: "Cifrado de datos en tarjetas de identificación con tecnología RFID.", isCorrect: true, rationale: "La tecnología RFID (identificación por radiofrecuencia) permite el cifrado de la información dentro del microchip, evitando clonaciones por proximidad." },
+          { text: "Código Morse impreso en la parte trasera de las tarjetas.", isCorrect: false, rationale: "El código Morse es un sistema de codificación pública del siglo XIX que no provee confidencialidad ni protección algorítmica moderna." },
+          { text: "Placas metálicas pesadas que impiden el transporte de la tarjeta.", isCorrect: false, rationale: "Bloquear físicamente el transporte anula la utilidad práctica de la tarjeta de identificación de un empleado o estudiante." }
+        ],
+        hint: "Se trata de un estándar de comunicación inalámbrica de corto alcance que se usa en tarjetas inteligentes de acceso y transporte."
+      },
+      {
+        question: "¿Cuál de las siguientes es una recomendación de buena práctica para formular una contraseña fuerte al proteger un archivo Excel?",
+        options: [
+          { text: "Usar tu fecha de nacimiento o tu primer nombre para recordarla rápido.", isCorrect: false, rationale: "Estas claves se basan en ingeniería social simple y diccionarios de datos comunes, haciéndolas sumamente fáciles de adivinar por atacantes." },
+          { text: "Escribir '123456' o 'contraseña' para evitar confusiones de los usuarios autorizados.", isCorrect: false, rationale: "Estas opciones son universalmente las contraseñas más vulnerables y las primeras en ser probadas por herramientas automáticas de descifrado." },
+          { text: "Combinar letras mayúsculas, minúsculas, números y caracteres especiales.", isCorrect: true, rationale: "La diversidad de caracteres aumenta exponencialmente la entropía de la contraseña, dificultando enormemente los ataques de fuerza bruta." },
+          { text: "Dejar el campo en blanco para que el sistema asigne un cifrado automático invisible.", isCorrect: false, rationale: "Dejar el campo vacío en Excel no aplica contraseña alguna, dejando el documento completamente desprotegido." }
+        ],
+        hint: "Busca mezclar diferentes tipos de caracteres (como 'A', 'b', '7', '$') para aumentar la complejidad matemática de la clave."
+      },
+      {
+        question: "¿A qué tipo de protección de datos corresponde salvaguardar activos como secretos comerciales, propiedad intelectual e información estratégica?",
+        options: [
+          { text: "Protección de datos personales.", isCorrect: false, rationale: "La protección de datos personales tutela la privacidad de individuos naturales (como el RUT, cédula o gustos), no activos de empresas." },
+          { text: "Protección de datos empresariales.", isCorrect: true, rationale: "Se enfoca en defender la ventaja competitiva de una organización, incluyendo patentes, planes de negocio y bases de datos internas de la corporación." },
+          { text: "Protección de datos financieros.", isCorrect: false, rationale: "Afecta a transacciones, tarjetas y cuentas bancarias, no necesariamente a propiedad intelectual o secretos de fabricación." },
+          { text: "Protección de datos de tránsito.", isCorrect: false, rationale: "Se ocupa de la seguridad de la información mientras se transporta a través de la infraestructura de telecomunicaciones." }
+        ],
+        hint: "Este tipo de seguridad resguarda la información corporativa para mantener la competitividad y confidencialidad en el mercado."
+      },
+      {
+        question: "La protección de datos de dispositivos móviles incluye medidas clave como:",
+        options: [
+          { text: "Cifrado de datos, configuración de bloqueos de pantalla y seguridad móvil.", isCorrect: true, rationale: "Dado que los móviles manejan claves, bancos y redes, cifrar el almacenamiento y colocar PIN/biometría es crucial para evitar robos de identidad." },
+          { text: "Remover la batería del dispositivo cada vez que se hace una llamada telefónica.", isCorrect: false, rationale: "Además de impráctico en smartphones modernos, no previene vulnerabilidades de software ni robos de datos en línea." },
+          { text: "Evitar el uso de fondos de pantalla con colores brillantes.", isCorrect: false, rationale: "La elección cromática de la pantalla es estética y energética; no tiene ningún impacto en los protocolos de seguridad del dispositivo." },
+          { text: "Permitir que todas las aplicaciones tengan acceso ilimitado a tu ubicación y cámara.", isCorrect: false, rationale: "Otorgar permisos ilimitados degrada severamente la privacidad de tu dispositivo personal, abriendo brechas de espionaje." }
+        ],
+        hint: "Se trata de configurar barreras lógicas de acceso físico y cifrado de memoria para que, si pierdes el teléfono, tu información siga inaccesible."
+      }
+    ];
+
+    // ==========================================
+    // STATE MANAGEMENTS
+    // ==========================================
+    let currentTab = 'dashboard';
+    
+    // EXCEL FILE STATE
+    let isEncrypted = false;
+    let excelPassword = "";
+    let excelInputText = "Este es un reporte confidencial de calificaciones de 2do de Bachillerato.";
+    let encryptedText = "";
+
+    // EXCEL SHEET SIMULATOR STATE
+    let isSheetLocked = false;
+    let sheetPassword = "";
+    let selectedCellIndex = null;
+    let gridData = [
+      { cell: 'A1', val: 'Estudiante', locked: true },
+      { cell: 'B1', val: 'Nota Q1', locked: true },
+      { cell: 'C1', val: 'Nota Q2', locked: true },
+      { cell: 'A2', val: 'Carlos Pérez', locked: true },
+      { cell: 'B2', val: '8.5', locked: false },
+      { cell: 'C2', val: '9.0', locked: false },
+      { cell: 'A3', val: 'Ana Gómez', locked: true },
+      { cell: 'B3', val: '7.0', locked: false },
+      { cell: 'C3', val: '8.0', locked: false },
+      { cell: 'A4', val: 'Promedio Gral', locked: true },
+      { cell: 'B4', val: '=PROMEDIO(B2:B3)', locked: true },
+      { cell: 'C4', val: '=PROMEDIO(C2:C3)', locked: true }
+    ];
+
+    // SCENARIOS SIM STATE
+    let scenarioIndex = 0;
+    let cyberScore = 100;
+    let scenarioAnswered = false;
+    let selectedScenarioOptionIdx = null;
+
+    // QUIZ STATE
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizStarted = false;
+    let quizAnswered = false;
+    let selectedQuizOptionIdx = null;
+    let showHint = false;
+
+    // ==========================================
+    // INITIALIZATION & TAB SWITCHING
+    // ==========================================
+    window.onload = function() {
+      renderCompiladoData();
+      renderExcelGrid();
+      setupPasswordEvaluation();
+      initScenario();
+    };
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      
+      // Update Tab Styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = "nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent";
+      });
+
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = "nav-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/5";
+      }
+
+      // Hide all content blocks
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+
+      // Show Selected Content
+      const activeTabEl = document.getElementById(`tab-${tabId}`);
+      if (activeTabEl) {
+        activeTabEl.classList.remove('hidden');
+      }
+    }
+
+    // ==========================================
+    // TAB 2: COMPILANDO RENDER
+    // ==========================================
+    function renderCompiladoData() {
+      const grid = document.getElementById('types-grid');
+      grid.innerHTML = "";
+      
+      TYPES_OF_DATA.forEach((d) => {
+        const card = document.createElement('div');
+        card.className = `border rounded-2xl p-5 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between ${d.color}`;
+        card.innerHTML = `
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-base font-bold text-white">${d.title}</h4>
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${d.icon}" />
+              </svg>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">${d.desc}</p>
+          </div>
+          <span class="text-[10px] uppercase tracking-wider font-semibold opacity-85">${d.badge}</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // TAB 3: SIMULADOR EXCEL LOGIC
+    // ==========================================
+    function setupPasswordEvaluation() {
+      const pInput = document.getElementById('excel-password');
+      pInput.addEventListener('input', (e) => {
+        excelPassword = e.target.value;
+        evaluatePassword(excelPassword);
+      });
+
+      const textInput = document.getElementById('excel-input-text');
+      textInput.addEventListener('input', (e) => {
+        if(!isEncrypted) {
+          excelInputText = e.target.value;
+          document.getElementById('binary-content').innerText = excelInputText;
+        }
+      });
+    }
+
+    function evaluatePassword(pass) {
+      const strengthText = document.getElementById('strength-text');
+      const strengthBar = document.getElementById('strength-bar');
+
+      if (!pass) {
+        strengthText.innerText = "Sin Contraseña";
+        strengthText.className = "font-bold text-slate-300";
+        strengthBar.className = "h-full bg-gray-400 transition-all duration-500";
+        strengthBar.style.width = "0%";
+        return;
+      }
+
+      let score = 0;
+      if (pass.length >= 8) score++;
+      if (/[A-Z]/.test(pass)) score++;
+      if (/[a-z]/.test(pass)) score++;
+      if (/[0-9]/.test(pass)) score++;
+      if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+      let text = "Muy Débil 🔴";
+      let barColor = "bg-rose-500";
+      let percent = (score / 5) * 100;
+
+      if (score === 5) {
+        text = "Excelente / Muy Fuerte 🔥";
+        barColor = "bg-emerald-500";
+      } else if (score >= 3) {
+        text = "Fuerte / Recomendable 🟡";
+        barColor = "bg-amber-500";
+      } else if (score >= 2) {
+        text = "Débil / Insegura 🟠";
+        barColor = "bg-orange-500";
+      }
+
+      strengthText.innerText = text;
+      strengthBar.className = `h-full ${barColor} transition-all duration-500`;
+      strengthBar.style.width = `${percent}%`;
+    }
+
+    function addConsoleLog(msg) {
+      const consoleBox = document.getElementById('console-logs');
+      const logLine = document.createElement('div');
+      logLine.innerText = msg;
+      consoleBox.appendChild(logLine);
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+    }
+
+    function toggleFileEncryption() {
+      const btn = document.getElementById('btn-encrypt-file');
+      const inputArea = document.getElementById('excel-input-text');
+      const passInput = document.getElementById('excel-password');
+      const binaryView = document.getElementById('binary-view');
+
+      if (!isEncrypted) {
+        if (!excelPassword) {
+          addConsoleLog("[Error] Debes escribir una contraseña para cifrar el archivo.");
+          return;
+        }
+        
+        // Caesar cipher shift representational technique matching earlier react state
+        const passLen = excelPassword.length;
+        encryptedText = excelInputText.split('').map(char => String.fromCharCode(char.charCodeAt(0) + passLen)).join('');
+        
+        isEncrypted = true;
+        inputArea.disabled = true;
+        passInput.disabled = true;
+
+        btn.innerText = "🔓 Desbloquear Archivo Excel";
+        btn.className = "w-full py-3 rounded-xl font-bold text-xs transition-all bg-rose-600 hover:bg-rose-500 text-white";
+        
+        binaryView.innerHTML = `
+          <p class="text-[10px] text-slate-500">[DATOS EN DISCO - ENCRIPTADOS CON SEGUNDO GRADO]:</p>
+          <p class="text-emerald-400 break-all animate-pulse">${encryptedText}</p>
+        `;
+        addConsoleLog(`[Algoritmo] Aplicando hash y encriptando con clave: ${'*'.repeat(excelPassword.length)}`);
+        addConsoleLog("[Cifrado] ¡Archivo Excel 'Tema 1 pag 28.xlsx' encriptado con éxito!");
+      } else {
+        isEncrypted = false;
+        inputArea.disabled = false;
+        passInput.disabled = false;
+
+        btn.innerText = "🔒 Cifrar Libro Completo";
+        btn.className = "w-full py-3 rounded-xl font-bold text-xs transition-all bg-gradient-to-r from-cyan-500 to-indigo-600 text-white hover:from-cyan-400 hover:to-indigo-500";
+        
+        binaryView.innerHTML = `
+          <p class="text-[10px] text-slate-600">[DATOS EN TEXTO PLANO - VULNERABLES]:</p>
+          <p id="binary-content">${excelInputText}</p>
+        `;
+        addConsoleLog("[Descifrado] Archivo abierto e información cargada en memoria.");
+      }
+    }
+
+    // Sheet Grid Controls
+    function renderExcelGrid() {
+      const grid = document.getElementById('excel-grid');
+      // Clean up previous rows, keeping headers
+      grid.innerHTML = `
+        <div class="bg-slate-950/50 p-2 text-center text-[10px] text-slate-500 font-bold border-b border-r border-slate-800">Celda</div>
+        <div class="bg-slate-950/50 p-2 text-center text-[10px] text-slate-500 font-bold border-b border-r border-slate-800 col-span-2">Contenido de la Celda</div>
+        <div class="bg-slate-950/50 p-2 text-center text-[10px] text-slate-500 font-bold border-b border-slate-800">Atributo</div>
+      `;
+
+      gridData.forEach((row, index) => {
+        // Celda Button ID
+        const cellBtn = document.createElement('button');
+        cellBtn.onclick = () => selectCell(index);
+        cellBtn.className = `p-2 text-center border-r border-slate-800 transition-all ${
+          selectedCellIndex === index ? 'bg-cyan-950/40 text-cyan-400 font-bold' : 'bg-slate-900 hover:bg-slate-850'
+        }`;
+        cellBtn.innerText = row.cell;
+
+        // Content
+        const cellValDiv = document.createElement('div');
+        cellValDiv.className = `p-2 col-span-2 border-r border-slate-800 truncate ${
+          row.locked ? 'bg-slate-900/50 text-slate-400 italic' : 'bg-slate-900 text-slate-100'
+        }`;
+        cellValDiv.innerText = row.val;
+
+        // Attribute Lock Toggle
+        const lockBtn = document.createElement('button');
+        lockBtn.onclick = () => toggleCellLock(index);
+        lockBtn.className = "p-1 text-center bg-slate-900 hover:bg-slate-850 flex items-center justify-center transition-all";
+        lockBtn.innerHTML = `
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full ${row.locked ? 'bg-rose-950 text-rose-400 border border-rose-900' : 'bg-emerald-950 text-emerald-400 border border-emerald-900'}">
+            ${row.locked ? '🔒 Bloqueada' : '🔓 Libre'}
+          </span>
+        `;
+
+        grid.appendChild(cellBtn);
+        grid.appendChild(cellValDiv);
+        grid.appendChild(lockBtn);
+      });
+    }
+
+    function selectCell(index) {
+      selectedCellIndex = index;
+      renderExcelGrid();
+
+      // Show edit panel
+      document.getElementById('selected-cell-id').innerText = `Seleccionado: ${gridData[index].cell}`;
+      document.getElementById('cell-controls-placeholder').classList.add('hidden');
+      
+      const controlsBody = document.getElementById('cell-controls-body');
+      controlsBody.classList.remove('hidden');
+      
+      const tempInput = document.getElementById('cell-temp-val');
+      tempInput.value = gridData[index].val;
+
+      updateSheetMessage(`Celda ${gridData[index].cell} seleccionada. Atributo: ${gridData[index].locked ? '🔒 Bloqueada por defecto' : '🔓 Desbloqueada'}`, 'info');
+    }
+
+    function toggleCellLock(index) {
+      if (isSheetLocked) {
+        updateSheetMessage('No puedes cambiar la configuración de celdas mientras la hoja esté PROTEGIDA.', 'error');
+        return;
+      }
+      gridData[index].locked = !gridData[index].locked;
+      renderExcelGrid();
+      updateSheetMessage(`Celda ${gridData[index].cell} ahora está ${gridData[index].locked ? '🔒 Bloqueada' : '🔓 Desbloqueada (seguirá editable)'}`, 'success');
+    }
+
+    function saveSelectedCellValue() {
+      if (selectedCellIndex === null) return;
+      const cell = gridData[selectedCellIndex];
+
+      if (isSheetLocked && cell.locked) {
+        updateSheetMessage(`Error de Protección: La celda ${cell.cell} está protegida y es de solo lectura. ¡Desprotege la hoja primero!`, 'error');
+        return;
+      }
+
+      const newVal = document.getElementById('cell-temp-val').value;
+      gridData[selectedCellIndex].val = newVal;
+      renderExcelGrid();
+      updateSheetMessage(`Valor guardado con éxito en celda ${cell.cell}.`, 'success');
+    }
+
+    function toggleSheetProtection() {
+      const passwordInput = document.getElementById('sheet-password-input');
+      const badge = document.getElementById('sheet-lock-badge');
+      const btn = document.getElementById('btn-toggle-sheet');
+
+      if (!isSheetLocked) {
+        sheetPassword = passwordInput.value;
+        if (!sheetPassword) {
+          updateSheetMessage('Escribe una contraseña para proteger la hoja.', 'error');
+          return;
+        }
+        isSheetLocked = true;
+        passwordInput.disabled = true;
+        badge.className = "text-[10px] px-2 py-0.5 rounded font-bold bg-rose-950 text-rose-400 border border-rose-800";
+        badge.innerText = "Hoja Bloqueada 🔒";
+        btn.innerText = "Desbloquear Hoja 🔓";
+        btn.className = "px-4 rounded-xl font-bold text-xs transition-all bg-rose-600 text-white";
+        updateSheetMessage('¡Hoja de cálculo Protegida! Las celdas marcadas con 🔒 no se pueden editar.', 'success');
+      } else {
+        isSheetLocked = false;
+        passwordInput.disabled = false;
+        badge.className = "text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-950 text-emerald-400 border border-emerald-800";
+        badge.innerText = "Hoja Libre 🔓";
+        btn.innerText = "Bloquear Hoja 🔒";
+        btn.className = "px-4 rounded-xl font-bold text-xs transition-all bg-cyan-500 text-slate-950 hover:bg-cyan-400";
+        updateSheetMessage('Hoja Desprotegida. Todas las celdas vuelven a ser configurables y editables.', 'info');
+      }
+      renderExcelGrid();
+    }
+
+    function updateSheetMessage(text, type) {
+      const msgBox = document.getElementById('sheet-status-message');
+      msgBox.innerText = text;
+      if (type === 'error') {
+        msgBox.className = "p-3 rounded-xl text-xs border bg-rose-950/40 text-rose-300 border-rose-800 animate-fadeIn";
+      } else if (type === 'success') {
+        msgBox.className = "p-3 rounded-xl text-xs border bg-emerald-950/40 text-emerald-300 border-emerald-800 animate-fadeIn";
+      } else {
+        msgBox.className = "p-3 rounded-xl text-xs border bg-slate-900 text-slate-300 border-slate-800 animate-fadeIn";
+      }
+    }
+
+    // ==========================================
+    // TAB 4: SCENARIOS SIMULATOR LOGIC
+    // ==========================================
+    function initScenario() {
+      if (scenarioIndex >= SCENARIOS.length) {
+        showScenariosFinished();
+        return;
+      }
+
+      document.getElementById('scenario-active-container').classList.remove('hidden');
+      document.getElementById('scenario-finished-container').classList.add('hidden');
+
+      document.getElementById('scenario-index-indicator').innerText = `Escenario ${scenarioIndex + 1} de ${SCENARIOS.length}`;
+      document.getElementById('scenario-title').innerText = SCENARIOS[scenarioIndex].title;
+      document.getElementById('scenario-desc').innerText = SCENARIOS[scenarioIndex].description;
+
+      const optionsBox = document.getElementById('scenario-options-list');
+      optionsBox.innerHTML = "";
+
+      document.getElementById('scenario-feedback-box').classList.add('hidden');
+      scenarioAnswered = false;
+      selectedScenarioOptionIdx = null;
+
+      SCENARIOS[scenarioIndex].options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border bg-slate-900 border-slate-800 hover:border-slate-700 hover:bg-slate-850 text-slate-200 flex gap-3";
+        btn.innerHTML = `
+          <span class="font-bold text-cyan-400">[${String.fromCharCode(65 + idx)}]</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => selectScenarioOption(idx, opt);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectScenarioOption(idx, option) {
+      if (scenarioAnswered) return;
+      scenarioAnswered = true;
+      selectedScenarioOptionIdx = idx;
+
+      cyberScore = Math.max(0, Math.min(100, cyberScore + option.points));
+      document.getElementById('cyber-score-badge').innerText = `${cyberScore}%`;
+      
+      const scoreBadge = document.getElementById('cyber-score-badge');
+      if (cyberScore >= 80) {
+        scoreBadge.className = "text-sm font-extrabold font-mono text-emerald-400";
+      } else if (cyberScore >= 50) {
+        scoreBadge.className = "text-sm font-extrabold font-mono text-amber-400";
+      } else {
+        scoreBadge.className = "text-sm font-extrabold font-mono text-rose-500";
+      }
+
+      // Highlight options
+      const optionsBox = document.getElementById('scenario-options-list');
+      Array.from(optionsBox.children).forEach((btn, childIdx) => {
+        btn.disabled = true;
+        const o = SCENARIOS[scenarioIndex].options[childIdx];
+        if (childIdx === idx) {
+          if (o.points > 0) {
+            btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border flex gap-3 bg-emerald-950/40 border-emerald-500 text-emerald-200";
+          } else {
+            btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border flex gap-3 bg-rose-950/40 border-rose-500 text-rose-200";
+          }
+        } else {
+          btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border flex gap-3 bg-slate-900/40 border-slate-800/60 text-slate-500";
+        }
+      });
+
+      // Show Feedback Box
+      const feedBox = document.getElementById('scenario-feedback-box');
+      feedBox.classList.remove('hidden');
+      
+      if (option.points > 0) {
+        feedBox.className = "p-5 rounded-2xl border space-y-3 bg-emerald-950/20 border-emerald-500/30 text-emerald-300 animate-fadeIn";
+        document.getElementById('scenario-feedback-status').innerText = "✓ ¡Excelente Elección!";
+        document.getElementById('scenario-feedback-points').innerText = `+${option.points} Puntos`;
+      } else {
+        feedBox.className = "p-5 rounded-2xl border space-y-3 bg-rose-950/20 border-rose-500/30 text-rose-300 animate-fadeIn";
+        document.getElementById('scenario-feedback-status').innerText = "⚠ Acción de Alto Riesgo";
+        document.getElementById('scenario-feedback-points').innerText = `${option.points} Puntos`;
+      }
+
+      document.getElementById('scenario-feedback-text').innerText = option.feedback;
+    }
+
+    function nextScenario() {
+      scenarioIndex++;
+      if (scenarioIndex < SCENARIOS.length) {
+        initScenario();
+      } else {
+        showScenariosFinished();
+      }
+    }
+
+    function showScenariosFinished() {
+      document.getElementById('scenario-active-container').classList.add('hidden');
+      document.getElementById('scenario-finished-container').classList.remove('hidden');
+
+      document.getElementById('scenario-final-score').innerText = `${cyberScore} / 100`;
+      
+      let levelText = "Vulnerable a Hackeos";
+      let recommendation = "Recomendación: Dedica unos minutos más a revisar las guías de protección en redes abiertas y contraseñas fuertes para asegurar tus cuentas.";
+      
+      if (cyberScore >= 80) {
+        levelText = "Fortaleza de Datos Impenetrable";
+        recommendation = "¡Gran trabajo! Sabes exactamente cómo manejar el Phishing, las redes inseguras y los datos sensibles en tu vida social escolar.";
+      } else if (cyberScore >= 60) {
+        levelText = "Guardia Intermedio";
+        recommendation = "Buen trabajo, pero aún tienes áreas de vulnerabilidad. Evita compartir fotos de credenciales o conectarte a redes abiertas sin cifrado.";
+      }
+
+      document.getElementById('scenario-final-level').innerText = `Nivel: ${levelText}`;
+      document.getElementById('scenario-final-recommendation').innerText = recommendation;
+    }
+
+    function resetScenarios() {
+      scenarioIndex = 0;
+      cyberScore = 100;
+      scenarioAnswered = false;
+      selectedScenarioOptionIdx = null;
+      document.getElementById('cyber-score-badge').innerText = "100%";
+      document.getElementById('cyber-score-badge').className = "text-sm font-extrabold font-mono text-emerald-400";
+      initScenario();
+    }
+
+    // ==========================================
+    // TAB 5: QUIZ LOGIC
+    // ==========================================
+    function startQuiz() {
+      quizStarted = true;
+      quizIndex = 0;
+      quizScore = 0;
+      
+      document.getElementById('quiz-start-screen').classList.add('hidden');
+      document.getElementById('quiz-finished-container').classList.add('hidden');
+      document.getElementById('quiz-active-container').classList.remove('hidden');
+
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+      selectedQuizOptionIdx = null;
+
+      // Reset DOM elements
+      document.getElementById('quiz-question-index').innerText = `PREGUNTA ${quizIndex + 1} DE ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-current-score').innerText = quizScore;
+      
+      const progressPercent = ((quizIndex + 1) / QUIZ_QUESTIONS.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+      document.getElementById('quiz-question-text').innerText = q.question;
+
+      // Render Options
+      const optionsBox = document.getElementById('quiz-options-list');
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border bg-slate-900 border-slate-800 hover:border-slate-700 hover:bg-slate-850 text-slate-200 flex gap-3";
+        btn.innerHTML = `
+          <span class="font-bold text-indigo-400">[${String.fromCharCode(65 + idx)}]</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => selectQuizOption(idx, opt);
+        optionsBox.appendChild(btn);
+      });
+
+      // Reset Hints and Explanations
+      showHint = false;
+      document.getElementById('quiz-hint-outer-box').classList.remove('hidden');
+      document.getElementById('btn-request-hint').classList.remove('hidden');
+      document.getElementById('quiz-hint-box').classList.add('hidden');
+      document.getElementById('quiz-explanation-box').classList.add('hidden');
+    }
+
+    function revealHint() {
+      showHint = true;
+      document.getElementById('btn-request-hint').classList.add('hidden');
+      document.getElementById('quiz-hint-box').classList.remove('hidden');
+      document.getElementById('quiz-hint-text').innerText = QUIZ_QUESTIONS[quizIndex].hint;
+    }
+
+    function selectQuizOption(idx, option) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      selectedQuizOptionIdx = idx;
+
+      if (option.isCorrect) {
+        quizScore++;
+        document.getElementById('quiz-current-score').innerText = quizScore;
+      }
+
+      // Hide Hint requester
+      document.getElementById('quiz-hint-outer-box').classList.add('hidden');
+
+      // Highlight options
+      const optionsBox = document.getElementById('quiz-options-list');
+      Array.from(optionsBox.children).forEach((btn, childIdx) => {
+        btn.disabled = true;
+        const o = QUIZ_QUESTIONS[quizIndex].options[childIdx];
+        if (o.isCorrect) {
+          btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border flex gap-3 bg-emerald-950/40 border-emerald-500 text-emerald-200";
+        } else if (childIdx === idx) {
+          btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border flex gap-3 bg-rose-950/40 border-rose-500 text-rose-200";
+        } else {
+          btn.className = "w-full text-left p-4 rounded-2xl text-xs transition-all border flex gap-3 bg-slate-900/40 border-slate-850 text-slate-500";
+        }
+      });
+
+      // Render Explanation
+      const expBox = document.getElementById('quiz-explanation-box');
+      expBox.classList.remove('hidden');
+      
+      const expStatus = document.getElementById('quiz-explanation-status');
+      const expText = document.getElementById('quiz-explanation-text');
+
+      if (option.isCorrect) {
+        expBox.className = "p-5 rounded-2xl border space-y-3 bg-emerald-950/20 border-emerald-500/30 text-emerald-300 animate-fadeIn";
+        expStatus.innerText = "✓ ¡Respuesta Correcta!";
+        expText.innerText = option.rationale;
+      } else {
+        expBox.className = "p-5 rounded-2xl border space-y-3 bg-rose-950/20 border-rose-500/30 text-rose-300 animate-fadeIn";
+        expStatus.innerText = "✗ Respuesta Incorrecta";
+        const correctOptText = QUIZ_QUESTIONS[quizIndex].options.find(o => o.isCorrect).text;
+        expText.innerText = `La opción correcta era: "${correctOptText}". ${QUIZ_QUESTIONS[quizIndex].options.find(o => o.isCorrect).rationale}`;
+      }
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      if (quizIndex < QUIZ_QUESTIONS.length) {
+        loadQuizQuestion();
+      } else {
+        showQuizFinished();
+      }
+    }
+
+    function showQuizFinished() {
+      document.getElementById('quiz-active-container').classList.add('hidden');
+      document.getElementById('quiz-finished-container').classList.remove('hidden');
+
+      document.getElementById('quiz-final-score-text').innerText = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+      
+      const grade = ((quizScore / QUIZ_QUESTIONS.length) * 10).toFixed(1);
+      document.getElementById('quiz-final-grade').innerText = `Calificación: ${grade} / 10.0`;
+
+      let summary = "...";
+      if (quizScore >= 8) {
+        summary = "🏆 ¡Felicidades! Demuestras un alto nivel de conciencia digital. Comprendes perfectamente la jerarquía de bloqueo de Excel y los riesgos de la sobreexposición en internet.";
+      } else {
+        summary = "Te recomendamos volver a repasar la pestaña 'Compilando' y experimentar con el simulador Excel de celdas bloqueadas para consolidar el conocimiento quimestral.";
+      }
+
+      document.getElementById('quiz-final-summary-desc').innerText = summary;
+    }
+
+    function resetQuiz() {
+      quizStarted = false;
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quiz-start-screen').classList.remove('hidden');
+      document.getElementById('quiz-finished-container').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
